@@ -1,0 +1,26 @@
+
+> temp-app@0.1.0 build
+> next build
+
+▲ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 1 errors:
+./src/app/(auth)/register/page.tsx:41:14
+Parsing ecmascript source code failed
+[0m [90m 39 |[39m                             [33m<[39m[33m/[39m[33mbutton[39m[33m>[39m
+ [90m 40 |[39m                         [33m<[39m[33m/[39m[33mdiv[39m[33m>[39m
+[31m[1m>[22m[39m[90m 41 |[39m         [33m<[39m[33mdiv[39m className[33m=[39m[32m"flex min-h-screen items-center justify-center bg-slate-100 dark:bg-slate-900"[39m[33m>[39m
+ [90m    |[39m              [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 42 |[39m             [33m<[39m[33mdiv[39m className[33m=[39m[32m"w-full max-w-md space-y-8 rounded-lg bg-white p-8 shadow-lg dark:bg-slate-800"[39m[33m>[39m
+ [90m 43 |[39m                 [33m<[39m[33mdiv[39m className[33m=[39m[32m"text-center"[39m[33m>[39m
+ [90m 44 |[39m                     [33m<[39m[33mdiv[39m className[33m=[39m[32m"mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-tr from-blue-400 to-indigo-500"[39m[33m>[39m[0m
+
+Expected ',', got 'ident'
+
+
+    at <unknown> (./src/app/(auth)/register/page.tsx:41:14)

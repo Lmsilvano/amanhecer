@@ -1,0 +1,35 @@
+
+> temp-app@0.1.0 build
+> next build
+
+▲ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 1 errors:
+./src/modules/event/services/index.ts:76:1
+Parsing ecmascript source code failed
+[0m [90m 74 |[39m     [36mreturn[39m event[33m.[39mtoObject()[33m;[39m
+ [90m 75 |[39m }
+[31m[1m>[22m[39m[90m 76 |[39m [36mreturn[39m event[33m.[39mtoObject()[33m;[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 77 |[39m }
+ [90m 78 |[39m
+ [90m 79 |[39m [36mexport[39m [36masync[39m [36mfunction[39m updateEvent(id[33m:[39m string[33m,[39m data[33m:[39m [33mPartial[39m[33m<[39m[33mIEvent[39m[33m>[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mIEvent[39m [33m|[39m [36mnull[39m[33m>[39m {[0m
+
+Return statement is not allowed here
+
+Import traces:
+  #1 [Server Component]:
+    ./src/modules/event/services/index.ts
+    ./src/app/(dashboard)/page.tsx
+
+  #2 [Server Component]:
+    ./src/modules/event/services/index.ts
+    ./src/modules/event/actions/index.ts
+
+
+    at <unknown> (./src/modules/event/services/index.ts:76:1)

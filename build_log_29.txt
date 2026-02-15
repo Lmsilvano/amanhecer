@@ -1,0 +1,24 @@
+
+> temp-app@0.1.0 build
+> next build
+
+▲ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.5s
+  Running TypeScript ...
+Failed to compile.
+
+./src/components/dashboard/actions/exit-return-dialog.tsx:92:74
+Type error: Argument of type 'string' is not assignable to parameter of type 'SetStateAction<"exit" | "return">'.
+
+[0m [90m 90 |[39m                 [33m<[39m[33m/[39m[33mDialogHeader[39m[33m>[39m
+ [90m 91 |[39m
+[31m[1m>[22m[39m[90m 92 |[39m                 [33m<[39m[33mTabs[39m defaultValue[33m=[39m[32m"exit"[39m onValueChange[33m=[39m{(v) [33m=>[39m { setTab(v)[33m;[39m setResidentId([32m''[39m)[33m;[39m }} className[33m=[39m[32m"w-full"[39m[33m>[39m
+ [90m    |[39m                                                                          [31m[1m^[22m[39m
+ [90m 93 |[39m                     [33m<[39m[33mTabsList[39m className[33m=[39m[32m"grid w-full grid-cols-2"[39m[33m>[39m
+ [90m 94 |[39m                         [33m<[39m[33mTabsTrigger[39m value[33m=[39m[32m"exit"[39m[33m>[39m[33mRegistrar[39m [33mSaída[39m[33m<[39m[33m/[39m[33mTabsTrigger[39m[33m>[39m
+ [90m 95 |[39m                         [33m<[39m[33mTabsTrigger[39m value[33m=[39m[32m"return"[39m[33m>[39m[33mRegistrar[39m [33mRetorno[39m[33m<[39m[33m/[39m[33mTabsTrigger[39m[33m>[39m[0m
+Next.js build worker exited with code: 1 and signal: null

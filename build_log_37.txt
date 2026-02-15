@@ -1,0 +1,24 @@
+
+> temp-app@0.1.0 build
+> next build
+
+▲ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.5s
+  Running TypeScript ...
+Failed to compile.
+
+./src/components/reminder/reminder-dialog.tsx:110:17
+Type error: Cannot invoke an object which is possibly 'undefined'.
+
+[0m [90m 108 |[39m             [36mif[39m (result[33m.[39msuccess) {
+ [90m 109 |[39m                 showSuccess([32m`Lembrete ${reminderToEdit ? 'atualizado' : 'criado'} com sucesso`[39m)[33m;[39m
+[31m[1m>[22m[39m[90m 110 |[39m                 setOpen([36mfalse[39m)[33m;[39m
+ [90m     |[39m                 [31m[1m^[22m[39m
+ [90m 111 |[39m                 [36mif[39m ([33m![39mreminderToEdit) resetForm()[33m;[39m
+ [90m 112 |[39m             } [36melse[39m {
+ [90m 113 |[39m                 showError(result[33m.[39merror [36mas[39m string)[33m;[39m[0m
+Next.js build worker exited with code: 1 and signal: null

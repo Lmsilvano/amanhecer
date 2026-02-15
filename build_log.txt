@@ -1,0 +1,79 @@
+
+> temp-app@0.1.0 build
+> next build
+
+▲ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 3 errors:
+./src/modules/event/services/index.ts:2:1
+Module not found: Can't resolve './event.model'
+[0m [90m 1 |[39m [36mimport[39m dbConnect [36mfrom[39m [32m'@/core/db'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 2 |[39m [36mimport[39m { [33mEvent[39m[33m,[39m [33mIEvent[39m } [36mfrom[39m [32m'./event.model'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 3 |[39m [36mimport[39m { [33mEventInput[39m } [36mfrom[39m [32m'../models/event.schema'[39m[33m;[39m
+ [90m 4 |[39m [36mimport[39m { updateResident } [36mfrom[39m [32m'../../resident/services'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { getOpenShift } [36mfrom[39m [32m'../../shift/services'[39m[33m;[39m[0m
+
+
+
+Import trace:
+  Server Component:
+    ./src/modules/event/services/index.ts
+    ./src/app/(dashboard)/residentes/[id]/page.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./src/modules/resident/services/index.ts:2:1
+Module not found: Can't resolve './resident.model'
+[0m [90m 1 |[39m [36mimport[39m dbConnect [36mfrom[39m [32m'@/core/db'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 2 |[39m [36mimport[39m { [33mResident[39m[33m,[39m [33mIResident[39m } [36mfrom[39m [32m'./resident.model'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 3 |[39m [36mimport[39m { [33mResidentInput[39m } [36mfrom[39m [32m'./resident.schema'[39m[33m;[39m
+ [90m 4 |[39m
+ [90m 5 |[39m [36mexport[39m [36masync[39m [36mfunction[39m createResident(data[33m:[39m [33mResidentInput[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mIResident[39m[33m>[39m {[0m
+
+
+
+Import traces:
+  #1 [Server Component]:
+    ./src/modules/resident/services/index.ts
+    ./src/app/(dashboard)/residentes/[id]/page.tsx
+
+  #2 [Server Component]:
+    ./src/modules/resident/services/index.ts
+    ./src/modules/resident/actions/index.ts
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./src/modules/shift/services/index.ts:2:1
+Module not found: Can't resolve './shift.model'
+[0m [90m 1 |[39m [36mimport[39m dbConnect [36mfrom[39m [32m'@/core/db'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 2 |[39m [36mimport[39m { [33mShift[39m[33m,[39m [33mIShift[39m } [36mfrom[39m [32m'./shift.model'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 3 |[39m [36mimport[39m { [33mShiftInput[39m } [36mfrom[39m [32m'../models/shift.schema'[39m[33m;[39m
+ [90m 4 |[39m [36mimport[39m { [33mEvent[39m } [36mfrom[39m [32m'../../event/models/event.model'[39m[33m;[39m [90m// Need to import Event model to count stats[39m
+ [90m 5 |[39m[0m
+
+
+
+Import trace:
+  Server Component:
+    ./src/modules/shift/services/index.ts
+    ./src/components/layout/header.tsx
+    ./src/app/(dashboard)/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+    at <unknown> (./src/modules/event/services/index.ts:2:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (./src/modules/resident/services/index.ts:2:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (./src/modules/shift/services/index.ts:2:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)

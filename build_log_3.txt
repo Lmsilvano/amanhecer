@@ -1,0 +1,23 @@
+
+> temp-app@0.1.0 build
+> next build
+
+▲ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.5s
+  Running TypeScript ...
+Failed to compile.
+
+./src/app/(dashboard)/residentes/[id]/page.tsx:103:46
+Type error: Type 'ObjectId' is not assignable to type 'Key | null | undefined'.
+
+[0m [90m 101 |[39m                                 [33m<[39m[33mdiv[39m className[33m=[39m[32m"space-y-6 relative border-l ml-2 pl-6"[39m[33m>[39m
+ [90m 102 |[39m                                     {events[33m.[39mmap((event) [33m=>[39m (
+[31m[1m>[22m[39m[90m 103 |[39m                                         [33m<[39m[33mdiv[39m key[33m=[39m{event[33m.[39m_id} className[33m=[39m[32m"relative"[39m[33m>[39m
+ [90m     |[39m                                              [31m[1m^[22m[39m
+ [90m 104 |[39m                                             [33m<[39m[33mdiv[39m className[33m=[39m[32m"absolute -left-[31px] top-1 h-4 w-4 rounded-full bg-slate-200 border-2 border-white dark:border-slate-900"[39m [33m/[39m[33m>[39m
+ [90m 105 |[39m                                             [33m<[39m[33mdiv[39m className[33m=[39m[32m"flex flex-col gap-1"[39m[33m>[39m
+ [90m 106 |[39m                                                 [33m<[39m[33mspan[39m className[33m=[39m[32m"text-xs text-muted-foreground"[39m[33m>[39m[0m
+Next.js build worker exited with code: 1 and signal: null

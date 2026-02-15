@@ -1,0 +1,24 @@
+
+> temp-app@0.1.0 build
+> next build
+
+▲ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.5s
+  Running TypeScript ...
+Failed to compile.
+
+./src/modules/event/components/event-item.tsx:76:33
+Type error: Conversion of type 'ObjectId' to type 'string' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+
+[0m [90m 74 |[39m
+ [90m 75 |[39m     [36mconst[39m handleDelete [33m=[39m [36masync[39m () [33m=>[39m {
+[31m[1m>[22m[39m[90m 76 |[39m         [36mawait[39m deleteEventAction(event[33m.[39m_id [36mas[39m string)[33m;[39m
+ [90m    |[39m                                 [31m[1m^[22m[39m
+ [90m 77 |[39m         setIsDeleteDialogOpen([36mfalse[39m)[33m;[39m
+ [90m 78 |[39m     }[33m;[39m
+ [90m 79 |[39m[0m
+Next.js build worker exited with code: 1 and signal: null

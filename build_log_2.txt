@@ -1,0 +1,23 @@
+
+> temp-app@0.1.0 build
+> next build
+
+▲ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.8s
+  Running TypeScript ...
+Failed to compile.
+
+./src/app/(dashboard)/page.tsx:17:43
+Type error: Argument of type 'ObjectId' is not assignable to parameter of type 'string'.
+
+[0m [90m 15 |[39m     }
+ [90m 16 |[39m
+[31m[1m>[22m[39m[90m 17 |[39m     [36mconst[39m events [33m=[39m [36mawait[39m getEventsByShift(openShift[33m.[39m_id)[33m;[39m
+ [90m    |[39m                                           [31m[1m^[22m[39m
+ [90m 18 |[39m     [36mconst[39m residents [33m=[39m [36mawait[39m getResidents()[33m;[39m
+ [90m 19 |[39m
+ [90m 20 |[39m     [36mreturn[39m [33m<[39m[33mActiveShift[39m shift[33m=[39m{openShift} events[33m=[39m{events} residents[33m=[39m{residents} [33m/[39m[33m>[39m[33m;[39m[0m
+Next.js build worker exited with code: 1 and signal: null

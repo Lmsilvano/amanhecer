@@ -1,0 +1,24 @@
+
+> temp-app@0.1.0 build
+> next build
+
+▲ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.7s
+  Running TypeScript ...
+Failed to compile.
+
+./src/components/resident/resident-form.tsx:41:53
+Type error: Argument of type '{ name: string; status: "active" | "inactive" | "away"; medicalConditions: { name: string; description?: string | undefined; }[]; medications: { name: string; dosage: string; frequency: string; }[]; ... 4 more ...; weight?: number | undefined; }' is not assignable to parameter of type 'FormData'.
+  Type '{ name: string; status: "active" | "inactive" | "away"; medicalConditions: { name: string; description?: string | undefined; }[]; medications: { name: string; dosage: string; frequency: string; }[]; ... 4 more ...; weight?: number | undefined; }' is missing the following properties from type 'FormData': append, delete, get, getAll, and 7 more.
+
+[0m [90m 39 |[39m                 result [33m=[39m [36mawait[39m updateResidentAction(initialData[33m.[39m_id[33m,[39m data)[33m;[39m
+ [90m 40 |[39m             } [36melse[39m {
+[31m[1m>[22m[39m[90m 41 |[39m                 result [33m=[39m [36mawait[39m createResidentAction(data)[33m;[39m
+ [90m    |[39m                                                     [31m[1m^[22m[39m
+ [90m 42 |[39m             }
+ [90m 43 |[39m
+ [90m 44 |[39m             [36mif[39m (result[33m?[39m[33m.[39msuccess) {[0m
+Next.js build worker exited with code: 1 and signal: null

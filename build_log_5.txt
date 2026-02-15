@@ -1,0 +1,29 @@
+
+> temp-app@0.1.0 build
+> next build
+
+▲ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.6s
+  Running TypeScript ...
+Failed to compile.
+
+./src/components/resident/resident-form.tsx:24:9
+Type error: Type 'Resolver<{ name: string; naturalness?: string | undefined; photoUrl?: string | undefined; height?: unknown; weight?: unknown; status?: "active" | "inactive" | "away" | undefined; medicalConditions?: { name: string; description?: string | undefined; }[] | undefined; medications?: { ...; }[] | undefined; contacts?: { ...' is not assignable to type 'Resolver<{ name: string; status: "active" | "inactive" | "away"; medicalConditions: { name: string; description?: string | undefined; }[]; medications: { name: string; dosage: string; frequency: string; }[]; ... 4 more ...; weight?: number | undefined; }, any, { ...; }>'.
+  Types of parameters 'options' and 'options' are incompatible.
+    Type 'ResolverOptions<{ name: string; status: "active" | "inactive" | "away"; medicalConditions: { name: string; description?: string | undefined; }[]; medications: { name: string; dosage: string; frequency: string; }[]; ... 4 more ...; weight?: number | undefined; }>' is not assignable to type 'ResolverOptions<{ name: string; naturalness?: string | undefined; photoUrl?: string | undefined; height?: unknown; weight?: unknown; status?: "active" | "inactive" | "away" | undefined; medicalConditions?: { name: string; description?: string | undefined; }[] | undefined; medications?: { ...; }[] | undefined; contac...'.
+      Types of property 'names' are incompatible.
+        Type 'string[] | undefined' is not assignable to type '("name" | "naturalness" | "photoUrl" | "height" | "weight" | "status" | "medicalConditions" | "medications" | "contacts")[] | undefined'.
+          Type 'string[]' is not assignable to type '("name" | "naturalness" | "photoUrl" | "height" | "weight" | "status" | "medicalConditions" | "medications" | "contacts")[]'.
+            Type 'string' is not assignable to type '"name" | "naturalness" | "photoUrl" | "height" | "weight" | "status" | "medicalConditions" | "medications" | "contacts"'.
+
+[0m [90m 22 |[39m
+ [90m 23 |[39m     [36mconst[39m form [33m=[39m useForm[33m<[39m[33mResidentInput[39m[33m>[39m({
+[31m[1m>[22m[39m[90m 24 |[39m         resolver[33m:[39m zodResolver([33mResidentSchema[39m)[33m,[39m
+ [90m    |[39m         [31m[1m^[22m[39m
+ [90m 25 |[39m         defaultValues[33m:[39m initialData [33m||[39m {
+ [90m 26 |[39m             name[33m:[39m [32m''[39m[33m,[39m
+ [90m 27 |[39m             status[33m:[39m [32m'active'[39m[33m,[39m[0m
+Next.js build worker exited with code: 1 and signal: null

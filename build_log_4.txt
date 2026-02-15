@@ -1,0 +1,23 @@
+
+> temp-app@0.1.0 build
+> next build
+
+▲ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.7s
+  Running TypeScript ...
+Failed to compile.
+
+./src/app/(dashboard)/residentes/page.tsx:27:27
+Type error: Type 'ObjectId' is not assignable to type 'Key | null | undefined'.
+
+[0m [90m 25 |[39m             [33m<[39m[33mdiv[39m className[33m=[39m[32m"grid gap-6 md:grid-cols-2 lg:grid-cols-3"[39m[33m>[39m
+ [90m 26 |[39m                 {residents[33m.[39mmap((resident) [33m=>[39m (
+[31m[1m>[22m[39m[90m 27 |[39m                     [33m<[39m[33mCard[39m key[33m=[39m{resident[33m.[39m_id} className[33m=[39m[32m"hover:shadow-lg transition-shadow"[39m[33m>[39m
+ [90m    |[39m                           [31m[1m^[22m[39m
+ [90m 28 |[39m                         [33m<[39m[33mCardHeader[39m className[33m=[39m[32m"flex flex-row items-center gap-4 pb-2"[39m[33m>[39m
+ [90m 29 |[39m                             [33m<[39m[33mAvatar[39m className[33m=[39m[32m"h-12 w-12"[39m[33m>[39m
+ [90m 30 |[39m                                 [33m<[39m[33mAvatarImage[39m src[33m=[39m{resident[33m.[39mphotoUrl} alt[33m=[39m{resident[33m.[39mname} [33m/[39m[33m>[39m[0m
+Next.js build worker exited with code: 1 and signal: null

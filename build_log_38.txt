@@ -1,0 +1,24 @@
+
+> temp-app@0.1.0 build
+> next build
+
+▲ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.6s
+  Running TypeScript ...
+Failed to compile.
+
+./src/components/reminder/shift-reminders.tsx:34:29
+Type error: Type 'ObjectId' is not assignable to type 'Key | null | undefined'.
+
+[0m [90m 32 |[39m                     {reminders[33m.[39mmap(reminder [33m=>[39m (
+ [90m 33 |[39m                         [33m<[39m[33mShiftReminderItem[39m
+[31m[1m>[22m[39m[90m 34 |[39m                             key[33m=[39m{reminder[33m.[39m_id}
+ [90m    |[39m                             [31m[1m^[22m[39m
+ [90m 35 |[39m                             reminder[33m=[39m{reminder}
+ [90m 36 |[39m                             shiftId[33m=[39m{activeShift[33m.[39m_id[33m.[39mtoString()}
+ [90m 37 |[39m                         [33m/[39m[33m>[39m[0m
+Next.js build worker exited with code: 1 and signal: null
