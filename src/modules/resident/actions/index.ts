@@ -34,8 +34,8 @@ export async function markResidentAwayAction(residentId: string, date: Date, not
 
         revalidatePath('/residentes');
         return { success: true };
-    } catch (error: any) {
-        return { success: false, error: error.message || 'Erro ao marcar ausência' };
+    } catch (error) {
+        return { success: false, error: error instanceof Error ? error.message : 'Erro ao marcar ausência' };
     }
 }
 
@@ -67,8 +67,8 @@ export async function markResidentReturnAction(residentId: string, date: Date, n
         revalidatePath('/residentes');
         revalidatePath(`/residentes/${residentId}`);
         return { success: true };
-    } catch (error: any) {
-        return { success: false, error: error.message || 'Erro ao marcar retorno' };
+    } catch (error) {
+        return { success: false, error: error instanceof Error ? error.message : 'Erro ao marcar retorno' };
     }
 }
 // Improved Action Signature: accepting objects directly
@@ -115,5 +115,42 @@ export async function deleteResident(id: string) {
         return { success: false, error: 'Resident not found' };
     } catch (error) {
         return { success: false, error: 'Failed to delete resident' };
+    }
+}
+
+export async function dischargeResidentAction(residentId: string, reason?: string) {
+    try {
+        const session = await auth();
+        const author = session?.user?.name || 'Educador';
+
+        // 1. Update Resident Status
+        await residentService.updateResident(residentId, {
+            status: 'inactive',
+            dischargedAt: new Date(),
+            dischargeReason: reason || 'Sem motivo informado',
+        });
+
+        // 2. Find a shift to link
+        let shift = await getOpenShift();
+        if (!shift) {
+            const recent = await getRecentClosedShifts(1);
+            if (recent.length > 0) shift = recent[0];
+        }
+
+        if (shift) {
+            await createEvent({
+                type: 'occurrence',
+                shiftId: shift._id.toString(),
+                residentId: residentId as any,
+                author,
+                description: `DESLIGAMENTO: ${reason || 'Sem motivo informado'}`,
+            });
+        }
+
+        revalidatePath('/residentes');
+        revalidatePath(`/residentes/${residentId}`);
+        return { success: true };
+    } catch (error) {
+        return { success: false, error: error instanceof Error ? error.message : 'Erro ao realizar desligamento' };
     }
 }

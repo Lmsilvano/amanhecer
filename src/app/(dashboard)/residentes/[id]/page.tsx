@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { Edit, ArrowLeft, History } from 'lucide-react';
 import { MarkAbsentDialog } from '@/components/resident/mark-absent-dialog';
 import { MarkReturnDialog } from '@/components/resident/mark-return-dialog';
+import { DischargeResidentDialog } from '@/components/resident/discharge-resident-dialog';
 
 export default async function ResidentDetailPage(props: { params: Promise<{ id: string }> }) {
     const params = await props.params;
@@ -33,6 +34,9 @@ export default async function ResidentDetailPage(props: { params: Promise<{ id: 
                     )}
                     {resident.status === 'away' && (
                         <MarkReturnDialog residentId={resident._id.toString()} residentName={resident.name} />
+                    )}
+                    {resident.status !== 'inactive' && (
+                        <DischargeResidentDialog residentId={resident._id.toString()} residentName={resident.name} />
                     )}
                     <Link href={`/residentes/${resident._id}/editar`}>
                         <Button variant="outline">

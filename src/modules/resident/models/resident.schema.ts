@@ -27,6 +27,8 @@ export const ResidentSchema = z.object({
     medicalConditions: z.array(MedicalConditionSchema).default([]),
     medications: z.array(MedicationSchema).default([]),
     contacts: z.array(ContactSchema).default([]),
+    dischargedAt: z.date().optional().nullable(),
+    dischargeReason: z.string().optional(),
 });
 
 export type ResidentInput = z.infer<typeof ResidentSchema>;

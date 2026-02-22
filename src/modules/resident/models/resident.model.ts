@@ -27,6 +27,8 @@ export interface IResident extends Document {
     medicalConditions: IMedicalCondition[];
     medications: IMedication[];
     contacts: IContact[];
+    dischargedAt?: Date | null;
+    dischargeReason?: string;
     deletedAt?: Date | null;
     createdAt: Date;
     updatedAt: Date;
@@ -64,6 +66,8 @@ const ResidentSchema: Schema = new Schema(
         medicalConditions: [MedicalConditionSchema],
         medications: [MedicationSchema],
         contacts: [ContactSchema],
+        dischargedAt: { type: Date, default: null },
+        dischargeReason: { type: String },
         deletedAt: { type: Date, default: null },
     },
     {
