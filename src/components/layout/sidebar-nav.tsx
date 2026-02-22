@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, Users, Calendar, Settings, LogOut, Bell, StickyNote, Home } from 'lucide-react';
+import { Home, LayoutDashboard, Users, Calendar, Settings, LogOut, Bell, StickyNote } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const routes = [
